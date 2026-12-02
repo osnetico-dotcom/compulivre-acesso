@@ -18,7 +18,8 @@ O instalador já sai configurado para o servidor da Compu Livre:
 ## O que fica onde
 
 - `marca/marca.json`: nome do app, empresa, servidor e chave pública.
-- `marca/logo.png`: logo usado para ícone e cabeçalho (ideal: quadrado, 512 px ou mais).
+- `marca/logo.png`: logo completo, usado no cabeçalho do programa.
+- `marca/icone.png`: símbolo (as gotas) usado nos ícones. Ideal: quadrado, 256 px ou mais.
 - `scripts/aplicar_marca.py`: aplica nome, servidor, chave e ícones ao código do RustDesk.
 - `.github/workflows/build-windows.yml`: baixa o RustDesk na versão fixada, aplica a marca e compila.
 

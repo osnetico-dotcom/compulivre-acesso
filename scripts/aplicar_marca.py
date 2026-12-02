@@ -3,7 +3,8 @@
 
 Uso: python aplicar_marca.py <pasta-do-rustdesk> <pasta-marca>
 
-A pasta-marca precisa ter logo.png (de preferencia quadrado, 256 px ou mais).
+A pasta-marca precisa ter logo.png (cabecalho) e, opcionalmente, icone.png
+(simbolo quadrado usado nos icones; ideal 256 px ou mais).
 As configuracoes (nome, servidor, chave) ficam em marca/marca.json.
 """
 import json
@@ -72,7 +73,10 @@ def main() -> None:
 
     # 3. Icones e logo
     logo = Image.open(marca / "logo.png")
-    icone = quadrado(logo)
+    # icone.png (simbolo recortado) tem prioridade; senao usa o logo inteiro
+    arq_icone = marca / "icone.png"
+    icone = quadrado(Image.open(arq_icone) if arq_icone.exists() else logo)
+    icone = icone.resize((256, 256), Image.LANCZOS)
     tamanhos = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
     for destino in ["res/icon.ico", "res/tray-icon.ico",
                     "flutter/windows/runner/resources/app_icon.ico"]:
